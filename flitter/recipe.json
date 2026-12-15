@@ -1,0 +1,60 @@
+{
+  "about": "flitter: a classic multimode filter in the unit's own lists of effects, for a sound (shift and T3), for the master (the mixer's list) and for a train's wagons. Low-pass, band-pass and high-pass as one smooth morph, with resonance and wet/dry mix, all four on the unit's knobs and LFOs. The top of resonance is the edge of singing (81 to 95, the peak climbing evenly) and then self-oscillation: from 96 the filter sings on its own at the cutoff and keeps singing after the sound stops, as an analogue filter does. Under shift on its page, four more values (base 65), saved with the sound and reachable by the unit's LFO: flit jumps the cutoff to a new random place on every step at the unit's tempo, gliding between (16ths, or by a fifth value, rate, set at a click of the blue knob with shift held: 32nds, 8ths, quarters, bars or steps of random length); follow moves the cutoff with the playing (the sound's level and each note's velocity, heard through a notes ask); spread parts the two sides' cutoffs and their flit; tangle lets the parts steer each other. On a wagon it is the plain filter of four knobs (a hosted effect has no more values). It stands on the unit's nitro: a sound saved with it keeps nitro's name and four knobs, switched off, and plays dry on a unit without the pack. Built from the flitter repository against open-field's tools, run from the open-field folder, so its sources are named from there. Its page code follows open-field's example crush (MIT). It changes no place of the firmware and needs the base.",
+  "name": "flitter",
+  "version": 14,
+  "interface": 1,
+  "build": "build_flitter",
+  "sources": [
+    "../flitter/flitter/flitter.cpp",
+    "../flitter/flitter/flitter_card.s"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [],
+  "pictures": [],
+  "card": {
+    "level": 10,
+    "frame": "flitter_frame",
+    "pick": null,
+    "pictures": false,
+    "input": "flitter_input",
+    "asks": [
+      {
+        "kind": "effect",
+        "name": "flitter",
+        "rides": "nitro",
+        "wagons": true,
+        "mono": false,
+        "tails": false,
+        "cycles": 50000,
+        "state_bytes": 128,
+        "state_align": 8,
+        "process": "flitter_process",
+        "reset": "flitter_reset",
+        "shown": "flitter_shown",
+        "params": [
+          {"name": "cutoff", "low": 0, "high": 1000, "start": 700},
+          {"name": "resonance", "low": 0, "high": 100, "start": 20},
+          {"name": "mode", "low": 0, "high": 100, "start": 0},
+          {"name": "mix", "low": 0, "high": 100, "start": 100}
+        ],
+        "more": [
+          {"name": "flit", "low": 0, "high": 100, "start": 0},
+          {"name": "follow", "low": -100, "high": 100, "start": 0},
+          {"name": "spread", "low": 0, "high": 100, "start": 0},
+          {"name": "tangle", "low": 0, "high": 100, "start": 0},
+          {"name": "rate", "low": 0, "high": 5, "start": 1}
+        ]
+      },
+      {
+        "kind": "notes",
+        "name": "flitter",
+        "note": "flitter_note"
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}

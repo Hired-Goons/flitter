@@ -1,0 +1,8 @@
+{
+  "about": "The open-field flitter is built and tried against. Before building, ~/Code/open-field should be at this commit (git -C ~/Code/open-field rev-parse HEAD); when moving to a newer one, rebuild, rerun the tests, try on the unit, and change this file in the same commit.",
+  "repository": "https://github.com/LaP0573/open-field",
+  "commit": "4c3f408cb63a356295971354ff3aa857a8bae1c3",
+  "release": "0.50 (base 76)",
+  "headers": ["module/build_r6e_card.h"],
+  "profile": "profiles/op1f-1.7.3.json"
+}

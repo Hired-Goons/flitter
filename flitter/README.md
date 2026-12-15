@@ -1,0 +1,65 @@
+# flitter
+
+An [open-field](https://github.com/LaP0573/open-field) pack for the OP-1 Field on OS 1.7.3: **a classic multimode filter that refuses to sit still.**
+
+flitter is a classic analogue-style filter for the OP-1 Field. On the surface it is four knobs: cutoff, resonance, a
+smooth morph from low-pass through band-pass to high-pass, and mix. Hold shift and a second layer appears: **flit**
+makes the cutoff jump to a new place in time with the tempo, **follow** makes the filter respond to how hard you play,
+**spread** pulls left and right apart, and **tangle** lets all of them steer each other. Push resonance to the top and
+the filter sings on its own, as an analogue filter does, and becomes an instrument you play with the cutoff. It costs
+about 6% of the unit's audio budget and changes nothing in the OP-1's own firmware.
+
+## Use
+
+1. On a synth or drum sound, hold **shift**, press **T3** and pick `flitter` from the list. For the master, press the
+   mixer key, open the master effect's list and pick `flitter`.
+2. Press **T3** to see its page. T3 again switches flitter off or on.
+
+| Knob | What it does |
+| --- | --- |
+| Blue | cutoff: 20 Hz to 18 kHz |
+| Ochre | resonance: 0 to 80 classic, 81 to 95 the edge of singing, 96 to 100 the filter sings on its own |
+| Grey | mode: low-pass, band-pass, high-pass and everything between |
+| Red | mix: dry to fully filtered |
+| Shift + blue | flit: the cutoff jumps to a new random place on every step, in time with the tempo |
+| Shift + click blue | flit's rate: 1/16, 1/8, 1/4, bar, rnd, 1/32 |
+| Shift + ochre | follow: your playing moves the cutoff (level and velocity), up above 0, down below |
+| Shift + grey | spread: left and right get different cutoffs |
+| Shift + red | tangle: the others steer each other |
+
+Download [`flitter.pack`](flitter.pack) and add it with the install page's **add your own** tile.
+[TESTERS.md](TESTERS.md) says what most needs trying. [manual.md](manual.md) has the steps card by card, in the form open-field's install page shows beside a pack.
+[changes.json](changes.json) says what each version brought.
+
+## Tried on a unit
+
+Version 14, on one OP-1 Field, OS 1.7.3, open-field 0.46 (base 67), 16 Dec 2026:
+
+- on synth sounds, the master and an fx train wagon
+- every knob and shift value across its range, alone and together, and every flit rate
+- a sound saved and reopened: all values kept
+- the OP-1's LFO on the knobs
+- peak cost 6% of a block (PERFS), with and without a computer connected over USB
+
+Not covered:
+
+- drum sounds (built for them; not yet confirmed on a unit)
+- other units, OS versions or open-field bases
+- removing the pack and opening a sound saved with flitter
+- the `lfo` pack driving flitter's values
+
+## Known behaviour
+
+- From resonance 96 the filter keeps singing after the sound stops, by design, and the tone is loud.
+- On a wagon there are no shift values: open-field hands a hosted effect its more values at their starts.
+- With the effect list open and shift still held, the blue knob does not scroll the list; the OP-1's own effects
+  behave the same.
+
+## Build
+
+See the [repository's README](../README.md).
+
+## Licence
+
+MIT: see [LICENSE](../LICENSE), with credits in [THIRD-PARTY.md](../THIRD-PARTY.md). Unofficial and at your own
+risk: see [NOTICE.md](../NOTICE.md).

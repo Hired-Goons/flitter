@@ -1,0 +1,100 @@
+{
+ "changes": [
+  {
+   "version": 14,
+   "date": "2026-12-16",
+   "items": [
+    "flit has rates: hold shift and click blue to step through 1/16, 1/8, 1/4, bar, rnd and 1/32.",
+    "The shift page shows the rate under flit. rnd draws each step's length afresh, in time."
+   ]
+  },
+  {
+   "version": 13,
+   "date": "2026-12-16",
+   "items": [
+    "A small coloured bar under a knob's name shows that its shift value is away from 0."
+   ]
+  },
+  {
+   "version": 12,
+   "date": "2026-12-16",
+   "items": [
+    "Resonance 81 to 95 is now an even run-up to singing: notes ring longer step by step.",
+    "Band-pass keeps its level as resonance rises.",
+    "On a train's wagon the shift page says there are no shift values there."
+   ]
+  },
+  {
+   "version": 11,
+   "date": "2026-12-16",
+   "items": [
+    "Shift + knob is taken only on flitter's own page."
+   ]
+  },
+  {
+   "version": 10,
+   "date": "2026-12-16",
+   "items": [
+    "tangle no longer starts the filter singing: only the resonance knob does.",
+    "Turning flit back to 0 returns the cutoff exactly to the knob.",
+    "flitter declares wagons, so it keeps its page on a train."
+   ]
+  },
+  {
+   "version": 9,
+   "date": "2026-12-16",
+   "items": [
+    "At the top of resonance the filter sings on its own at the cutoff, and keeps singing after the sound stops."
+   ]
+  },
+  {
+   "version": 8,
+   "date": "2026-12-15",
+   "items": [
+    "tangle (shift + orange): the parts steer each other. Louder playing speeds flit and widens spread, and more."
+   ]
+  },
+  {
+   "version": 7,
+   "date": "2026-12-15",
+   "items": [
+    "spread (shift + grey): left and right get different cutoffs, and their flit steps part as it rises."
+   ]
+  },
+  {
+   "version": 6,
+   "date": "2026-12-15",
+   "items": [
+    "flit (shift + blue): the cutoff jumps to a new random place on every 16th, in time with the tempo."
+   ]
+  },
+  {
+   "version": 5,
+   "date": "2026-12-15",
+   "items": [
+    "follow also hears how hard each note is struck, even over a held note. Switch velocity on."
+   ]
+  },
+  {
+   "version": 4,
+   "date": "2026-12-15",
+   "items": [
+    "The shift layer: hold shift on flitter's page and the knobs turn four more values. follow (shift + ochre) works."
+   ]
+  },
+  {
+   "version": 3,
+   "date": "2026-12-14",
+   "items": [
+    "Costs less: about 6% of the unit's sound budget at its peak."
+   ]
+  },
+  {
+   "version": 1,
+   "date": "2026-12-14",
+   "items": [
+    "flitter is an effect in the unit's own list: a low-pass, band-pass and high-pass morph with resonance and mix."
+   ]
+  }
+ ]
+}

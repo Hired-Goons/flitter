@@ -1,0 +1,23 @@
+# Firmware and device material never goes in this repo, in any form
+*.ldr
+*.tfw
+logs/
+logs-*/
+
+# What builds make
+out/
+out-*/
+build/
+*.pack
+host/flitter_test
+host/flitter_test_strict
+host/flitter_test_model
+host/out/
+host/out-model/
+*.dSYM/
+
+# The one built pack that is published: the release testers download
+!flitter/flitter.pack
+
+# macOS
+.DS_Store
