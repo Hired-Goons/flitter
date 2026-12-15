@@ -8,7 +8,7 @@ firmware. `manual.md` in this folder explains every control.
 - You need an OP-1 Field on OS 1.7.3 with open-field already installed (base 65 or later).
 - flitter is an ordinary open-field pack. It changes nothing in the OP-1's firmware; delete the pack and the unit is
   as it was.
-- It has been tried on one unit only (open-field 0.46, base 67). You are the second.
+- It has been tried on one unit only (open-field 0.51, base 77). You are the second.
 
 ## Install
 
@@ -44,7 +44,7 @@ And the open question I would most like opinions on:
 
 Please open an issue on this repository (or reply where you found flitter) with:
 
-1. Your open-field version (the OP-1's start screen shows it, for example `1.7.3 - open-field 0.46`).
+1. Your open-field version (the OP-1's start screen shows it, for example `1.7.3 - open-field 0.51`).
 2. The sound you used and where flitter was (synth, drum, master, a train's wagon).
 3. The settings: the four knobs, and the shift values if any were up.
 4. What you expected and what happened.

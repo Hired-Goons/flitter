@@ -33,7 +33,7 @@ Download [`flitter.pack`](flitter.pack) and add it with the install page's **add
 
 ## Tried on a unit
 
-Version 14, on one OP-1 Field, OS 1.7.3, open-field 0.46 (base 67), 16 Dec 2026:
+Version 14, on one OP-1 Field, OS 1.7.3, open-field 0.51 (base 77), 16 Dec 2026:
 
 - on synth sounds, the master and an fx train wagon
 - every knob and shift value across its range, alone and together, and every flit rate
