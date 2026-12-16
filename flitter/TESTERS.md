@@ -8,7 +8,7 @@ firmware. `manual.md` in this folder explains every control.
 - You need an OP-1 Field on OS 1.7.3 with open-field already installed (base 65 or later).
 - flitter is an ordinary open-field pack. It changes nothing in the OP-1's firmware; delete the pack and the unit is
   as it was.
-- It has been tried on one unit only (open-field 0.51, base 77). You are the second.
+- It has been tried on one unit only so far, on open-field 0.51 and 0.52.
 
 ## Install
 
@@ -17,15 +17,14 @@ firmware. `manual.md` in this folder explains every control.
 3. Confirm on the unit. It restarts.
 4. On a synth sound, hold shift, press T3 and pick **flitter** from the list.
 
-To remove it, delete `flitter.pack` from the unit's `packs` folder in disk mode.
+To remove it, connect on the install page, click **remove −** beside flitter, send the change and press T1 on the unit.
+On Windows or Linux you can instead delete `flitter.pack` from the unit's `packs` folder in disk mode and restart.
 
 ## What would help most
 
 These have not been tried yet:
 
-- **A drum sound.** Does it work as on a synth? With follow up (shift + ochre), does it respond to drum hits?
 - **The `lfo` pack**, if you have it: can it move flitter's values?
-- **Removing the pack.** A sound saved with flitter should then show nitro, switched off, and play dry.
 - **Your unit and your open-field version.** Anything that differs from the manual.
 
 And the open question I would most like opinions on:
@@ -37,14 +36,14 @@ And the open question I would most like opinions on:
 
 - From resonance 96 the filter keeps singing after you stop playing. That is by design. Bring resonance down or set
   mix to 0 to stop it.
-- On current open-field bases, turning quickly back and forth through a sound's effect list past any pack effect
-  can stop the unit. That is an open-field issue, not flitter's. Scroll the list calmly.
+- Before open-field 0.52, turning quickly back and forth through a sound's effect list past any pack effect could
+  stop the unit. That was open-field's issue, not flitter's, and 0.52 fixes it. Update if you can.
 
 ## Reporting back
 
 Please open an issue on this repository (or reply where you found flitter) with:
 
-1. Your open-field version (the OP-1's start screen shows it, for example `1.7.3 - open-field 0.51`).
+1. Your open-field version (the OP-1's start screen shows it, for example `1.7.3 - open-field 0.52`).
 2. The sound you used and where flitter was (synth, drum, master, a train's wagon).
 3. The settings: the four knobs, and the shift values if any were up.
 4. What you expected and what happened.

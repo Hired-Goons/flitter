@@ -118,5 +118,5 @@ On a wagon of fx train flitter is the plain filter of four knobs. A wagon has no
 
 - A sound saved with resonance at 96 or more hums once something has played through it.
 - The singing tone is loud. On the master, bring mix down to tame it.
-- flitter stands on the unit's nitro. Without the pack, a sound saved with it shows nitro switched off and plays dry.
+- flitter stands on the unit's nitro. Without the pack, a sound saved with it shows nitro switched off and plays dry. Add the pack again and flitter comes back with its settings.
 - It changes nothing in the OP-1's firmware.

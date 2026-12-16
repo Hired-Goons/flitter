@@ -10,8 +10,8 @@ flitter is a classic analogue-style filter. On the surface it is four knobs: cut
 low-pass through band-pass to high-pass, and mix. Hold shift and a second layer appears: **flit** makes the cutoff jump
 to a new place in time with the tempo, **follow** makes the filter respond to how hard you play, **spread** pulls left
 and right apart, and **tangle** lets all of them steer each other. Push resonance to the top and the filter sings on
-its own, as an analogue filter does, and becomes an instrument you play with the cutoff. It costs about 6% of the
-unit's audio budget and changes nothing in the OP-1's own firmware.
+its own, as an analogue filter does, and becomes an instrument you play with the cutoff. It costs about 7% of the
+unit's audio budget at its busiest and changes nothing in the OP-1's own firmware.
 
 **Status: v14, beta.** Tried on one unit; looking for testers. What has and has not been tried is in
 [flitter/README.md](flitter/README.md).

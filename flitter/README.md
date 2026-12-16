@@ -7,7 +7,7 @@ smooth morph from low-pass through band-pass to high-pass, and mix. Hold shift a
 makes the cutoff jump to a new place in time with the tempo, **follow** makes the filter respond to how hard you play,
 **spread** pulls left and right apart, and **tangle** lets all of them steer each other. Push resonance to the top and
 the filter sings on its own, as an analogue filter does, and becomes an instrument you play with the cutoff. It costs
-about 6% of the unit's audio budget and changes nothing in the OP-1's own firmware.
+about 7% of the unit's audio budget at its busiest and changes nothing in the OP-1's own firmware.
 
 ## Use
 
@@ -33,19 +33,21 @@ Download [`flitter.pack`](flitter.pack) and add it with the install page's **add
 
 ## Tried on a unit
 
-Version 14, on one OP-1 Field, OS 1.7.3, open-field 0.51 (base 77), 16 Dec 2026:
+Version 14, on one OP-1 Field, OS 1.7.3, 16 Dec 2026, on open-field 0.51 (base 77) and 0.52 (base 79):
 
-- on synth sounds, the master and an fx train wagon
+- on synth sounds, drum sounds (synth and sampled; on 0.52), the master and an fx train wagon
 - every knob and shift value across its range, alone and together, and every flit rate
 - a sound saved and reopened: all values kept
 - the OP-1's LFO on the knobs
-- peak cost 6% of a block (PERFS), with and without a computer connected over USB
+- peak cost 7% of a block (PERFS) at the most extreme settings found on 0.52; 6% on 0.51, with and without a computer
+  connected over USB
+- 60 fast turns past flitter in the effect list on 0.52, without a stop
+- the pack removed and added back: without it a saved sound shows nitro, switched off, and plays dry; with it back,
+  flitter returns with its settings
 
 Not covered:
 
-- drum sounds (built for them; not yet confirmed on a unit)
 - other units, OS versions or open-field bases
-- removing the pack and opening a sound saved with flitter
 - the `lfo` pack driving flitter's values
 
 ## Known behaviour
