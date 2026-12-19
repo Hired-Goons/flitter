@@ -80,9 +80,12 @@ enum {
 //   0 to 80    k falls in even steps from sqrt 2 (a flat 0.707: the classic smooth corner, no peak) to 0.363 (+8.8 dB)
 //   81 to 95   the edge of singing (v12): k falls by the same ratio each step (FLITTER_K_TOP), so the peak climbs
 //              1.8 dB a step, from +10.6 dB at 81 through +27 dB at 90 to +36 dB at 95, with no lumps
-//   96 to 100  k is below 0 (-0.027 to -0.2): the filter sings on its own at the cutoff, and keeps singing
+//   96 to 100  k is below 0 (-0.014 to -0.05): the filter sings on its own at the cutoff, and keeps singing. The song's
+//              level goes with the square root of -k: at 100 it is about 6 dB quieter than up to v14 (k -0.2), at 96 3 dB.
+//              This is where to set it, not FLITTER_LIMIT_SCALE: raising that changes nothing above about 2 kHz, where
+//              the scale is held at 1, and near 18 kHz it latches the loop onto a steady offset
 // Past 80 a soft limiter rides inside the loop (the hot zone), so a loud sound at a high peak rounds off as an
-// analogue filter's does, and the song settles at about half of full scale instead of growing without end.
+// analogue filter's does, and the song settles at about a quarter of full scale instead of growing without end.
 // Band-pass's output is kb v1 (v12). kb is k while k is above 1 (resonance to 35: the peak held at 1, as always);
 // below, it is (k + 1) / 2: half way between a peak held at 1 (k v1, which loses level as the band narrows) and a
 // skirt held still (v1). So band-pass keeps its level as resonance rises, and has a voice where k reaches 0. tangle may lift resonance as far as
@@ -102,7 +105,7 @@ static const int FLITTER_K_TOP[20] = {
     79005411, 64084843, 51982100, 42165020, 34201945,
     27742737, 22503382, 18253506, 14806240, 12010007,
     9741857, 7902059, 6409715, 5199209, 4217312,
-    -7363568, -18944448, -30525328, -42106208, -53687088,
+    -3681784, -6116781, -8551778, -10986775, -13421772,
 };
 
 // The settings one block works to, in the order they move. The filter needs a1, a2 and g; the output is
@@ -363,7 +366,7 @@ static inline flitter_u32 flitter_root(flitter_u32 x) {
 // The loop limiter's scale for a block, from its g. Left alone, the song's level grows with the square root of g
 // (the damping pushes harder each sample the faster the filter turns), about 21 dB from 20 Hz to 18 kHz. So the
 // limiter sees v1 times c = 0.5 sqrt(g / g600) and hands back its answer times 1/c: then the song settles at the
-// same level at every cutoff, about half of full scale at the peaks, and quiet sounds pass with a gain of 1.
+// same level at every cutoff, about a quarter of full scale at the peaks, and quiet sounds pass with a gain of 1.
 // Answers c in Q28 (0.09 to 1) and, in *half_back, 1/(2c) in Q28 (0.5 to 5.5). Once a block, in hot blocks only.
 // Also, in *most, the knee's reach in v1's own units (1.5 / c, held to what a word holds).
 static inline int flitter_limit(int g, int* half_back, int* most) {
@@ -377,8 +380,8 @@ static inline int flitter_limit(int g, int* half_back, int* most) {
 }
 
 // HOT (v9): the loop's soft limiter, for resonance past 80: v1 goes through the soft knee scaled by flitter_limit and
-// comes back unscaled, so it rounds off gently and stays bounded; at full resonance the song settles at about half of
-// full scale whatever the cutoff. Two copies of the loop, so neither has a branch inside.
+// comes back unscaled, so it rounds off gently and stays bounded; at full resonance the song settles at about a quarter
+// of full scale whatever the cutoff. Two copies of the loop, so neither has a branch inside.
 template <int HOT>
 static inline void flitter_side(int* audio, flitter_u32 frames, int* ic1p, int* ic2p,
                                 const int from[FLITTER_SETTINGS], const int step[FLITTER_SETTINGS]) {

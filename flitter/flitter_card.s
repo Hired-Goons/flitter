@@ -31,7 +31,7 @@ op1f_card_flitter_more:
 .global op1f_card_flitter
 .type op1f_card_flitter, STT_OBJECT
 op1f_card_flitter:
-    .long 0x44524143, 64, 10, 14
+    .long 0x44524143, 64, 10, 16
     .ascii "flitter"
     .fill 9, 1, 0
     .long flitter_frame

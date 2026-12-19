@@ -47,6 +47,8 @@ MUTANTS = [
     ("mix not held to its range", "int mix = flitter_held(values[FLITTER_MIX], 0, FLITTER_MIX_MOST);", "int mix = values[FLITTER_MIX];"),
     ("the limiter's scale not capped", "c > FLITTER_ONE ? FLITTER_ONE : c;", "c;"),
     ("band-pass's weight back to a peak held at 1", "int kb = k > FLITTER_ONE ? k : (k + FLITTER_ONE) >> 1;", "int kb = k;"),
+    ("the song as loud as v14's", "-10986775, -13421772,", "-42106208, -53687088,"),
+    ("the song at 96 too quiet to start low", "    -3681784, -6116781,", "    -920446, -6116781,"),
     ("the edge of singing one step out", "FLITTER_K_TOP[resonance - FLITTER_RES_HOT - 1]", "FLITTER_K_TOP[resonance - FLITTER_RES_HOT]"),
 ]
 

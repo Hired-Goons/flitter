@@ -43,13 +43,13 @@ struct Reference {
         double f = LOW_HZ * std::pow(HIGH_HZ / LOW_HZ, cutoff / 1000.0);
         double g = std::tan(M_PI * f / FS);
         // The damping, as the design has it: even steps to 80; the same ratio a step from 80 to 95 (+1.8 dB of
-        // peak each); then the line through 0 to -0.2 at 100, on which the filter sings.
+        // peak each); then an even run from -0.0137 at 96 to -0.05 at 100, on which the filter sings (v16).
         const double step = (std::sqrt(2.0) - 0.1) / 100.0;
         double k80 = std::sqrt(2.0) - 80 * step, k90_line = std::sqrt(2.0) - 90 * step;
         double hot_step = (k90_line + 0.2) / 10.0, k95 = k90_line - 5 * hot_step;
         double k = res <= 80 ? std::sqrt(2.0) - res * step
                  : res <= 95 ? k80 * std::pow(k95 / k80, (res - 80) / 15.0)
-                 : k90_line - (res - 90) * hot_step;
+                 : (k90_line - 6 * hot_step) / 2 + (res - 96) * (-0.05 - (k90_line - 6 * hot_step) / 2) / 4;
         double kb = k > 1 ? k : (k + 1) / 2;                                         // band-pass's weight
         double a1 = 1.0 / (1.0 + g * (g + k));
         double wl = mode <= 50 ? (50 - mode) / 50.0 : 0;
@@ -816,12 +816,13 @@ static bool check_self_oscillation(Song* lp, Song* bp, Song* hp, Song* at97, Son
     *at97 = sing(97, 0, cutoff); *at94 = sing(94, 0, cutoff);
     bool ok = true;
     for (const Song* x : { lp, bp, hp, at97 })
-        ok = ok && x->silent_first && x->rms > 0.1 && x->rms < 0.75 && x->steady > 0.9 && x->steady < 1.1 &&
+        ok = ok && x->silent_first && x->rms > 0.05 && x->rms < 0.4 && x->steady > 0.9 && x->steady < 1.1 &&
              x->hz > want * 0.9 && x->hz < want * 1.1;
     return ok && at94->silent_first && at94->rms == 0;   // true silence: the crumbs are let go
 }
 
-// The song across the whole cutoff range: in tune (within 2%) and at an even level (0.25 to 0.65) everywhere.
+// The song across the whole cutoff range: in tune (within 2%) and at an even level (0.15 to 0.35) everywhere; and at
+// 600 Hz at the level chosen by ear for v16, -14.2 dB of full scale (RMS) at resonance 100 and -19.8 at 96.
 static bool check_song_across_range(double* lowest, double* highest, double* worst_tune) {
     *lowest = 9; *highest = 0; *worst_tune = 0;
     for (int c : { 0, 100, 300, 500, 700, 850, 950, 1000 }) {
@@ -830,7 +831,8 @@ static bool check_song_across_range(double* lowest, double* highest, double* wor
         *lowest = std::fmin(*lowest, x.rms); *highest = std::fmax(*highest, x.rms);
         *worst_tune = std::fmax(*worst_tune, tune);
     }
-    return *lowest > 0.25 && *highest < 0.65 && *worst_tune < 0.02;
+    double at100 = 20 * std::log10(sing(100, 0, 500).rms), at96 = 20 * std::log10(sing(96, 0, 500).rms);
+    return *lowest > 0.15 && *highest < 0.35 && *worst_tune < 0.02 && std::fabs(at100 + 14.2) < 0.4 && std::fabs(at96 + 19.8) < 0.4;
 }
 
 int main(int argc, char** argv) {

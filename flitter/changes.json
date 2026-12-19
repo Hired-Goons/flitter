@@ -1,6 +1,14 @@
 {
  "changes": [
   {
+   "version": 16,
+   "date": "2026-12-19",
+   "items": [
+    "The tone flitter makes on its own at resonance 96 to 100 is quieter, by 3 dB at 96 and about 6 dB at 100, so it sits closer to your playing.",
+    "Resonance 0 to 95 sounds exactly as before. Sounds saved at 96 or more keep their settings and sing more quietly."
+   ]
+  },
+  {
    "version": 14,
    "date": "2026-12-16",
    "items": [

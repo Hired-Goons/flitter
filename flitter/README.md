@@ -27,8 +27,8 @@ about 7% of the unit's audio budget at its busiest and changes nothing in the OP
 | Shift + grey | spread: left and right get different cutoffs |
 | Shift + red | tangle: the others steer each other |
 
-Download [`flitter.pack`](flitter.pack) and add it with the install page's **add your own** tile.
-[TESTERS.md](TESTERS.md) says what most needs trying. [manual.md](manual.md) has the steps card by card, in the form open-field's install page shows beside a pack.
+Pick flitter in the install page's pack list, or download [`flitter.pack`](flitter.pack) and add it with the **add your own** tile.
+[TESTERS.md](TESTERS.md) says what still needs trying. [manual.md](manual.md) has the steps card by card, in the form open-field's install page shows beside a pack.
 [changes.json](changes.json) says what each version brought.
 
 ## Tried on a unit
@@ -45,14 +45,18 @@ Version 14, on one OP-1 Field, OS 1.7.3, 16 Dec 2026, on open-field 0.51 (base 7
 - the pack removed and added back: without it a saved sound shows nitro, switched off, and plays dry; with it back,
   flitter returns with its settings
 
+Version 16 differs from it in one thing only, the level of the tone at resonance 96 to 100. Its level was chosen by ear
+on the same unit, and the build was tried there on open-field 0.54 (base 82), 19 Dec 2026, before it was published:
+peak cost 7% again, and the `lfo` pack moves flitter's values.
+
 Not covered:
 
 - other units, OS versions or open-field bases
-- the `lfo` pack driving flitter's values
 
 ## Known behaviour
 
-- From resonance 96 the filter keeps singing after the sound stops, by design, and the tone is loud.
+- From resonance 96 the filter keeps singing after the sound stops, by design. The tone can stand above quiet playing
+  (from version 16 it is 3 dB quieter at 96 and about 6 dB quieter at 100 than before).
 - On a wagon there are no shift values: open-field hands a hosted effect its more values at their starts.
 - With the effect list open and shift still held, the blue knob does not scroll the list; the OP-1's own effects
   behave the same.

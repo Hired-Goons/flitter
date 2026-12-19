@@ -1,4 +1,4 @@
-# flitter v14: notes for testers
+# flitter v16: notes for testers
 
 Thanks for trying flitter. It is a filter effect for the OP-1 Field, running through the open-field custom
 firmware. `manual.md` in this folder explains every control.
@@ -8,12 +8,12 @@ firmware. `manual.md` in this folder explains every control.
 - You need an OP-1 Field on OS 1.7.3 with open-field already installed (base 65 or later).
 - flitter is an ordinary open-field pack. It changes nothing in the OP-1's firmware; delete the pack and the unit is
   as it was.
-- It has been tried on one unit only so far, on open-field 0.51 and 0.52.
+- It has been tried on one unit only so far, on open-field 0.51, 0.52 and 0.54.
 
 ## Install
 
 1. Open the open-field install page (https://lap0573.github.io/open-field/) in Chrome with the OP-1 connected.
-2. In the pack list, use the last tile, **add your own**, pick `flitter.pack` (in this folder) and send it.
+2. In the pack list, pick **flitter** (with the effects, or under **beta** while it is still listed there) and send it.
 3. Confirm on the unit. It restarts.
 4. On a synth sound, hold shift, press T3 and pick **flitter** from the list.
 
@@ -22,15 +22,10 @@ On Windows or Linux you can instead delete `flitter.pack` from the unit's `packs
 
 ## What would help most
 
-These have not been tried yet:
-
-- **The `lfo` pack**, if you have it: can it move flitter's values?
 - **Your unit and your open-field version.** Anything that differs from the manual.
 
-And the open question I would most like opinions on:
-
-- **The singing tone's level.** At resonance 96 or more the filter sings on its own. Is that tone too loud next to
-  normal playing, about right, or too quiet?
+Version 16 made the tone the filter sings at resonance 96 to 100 quieter, by about 6 dB at 100. Tell me if it now sits
+wrong next to your playing.
 
 ## Two things to know
 
